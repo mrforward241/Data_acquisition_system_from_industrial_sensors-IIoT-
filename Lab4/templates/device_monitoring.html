@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Monitoring</title>
+
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; background: #f4f6f9; }
+        .container { width: 90%; margin: 40px auto; }
+        h1 { text-align: center; color: #1f2937; margin-bottom: 10px; }
+        h2 { color: #4b5563; }
+        .subtitle { text-align: center; color: #6b7280; margin-bottom: 30px; }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat { background: white; padding: 20px; border-radius: 12px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .stat .num { font-size: 28px; font-weight: bold; color: #2563eb; }
+        .stat .label { color: #6b7280; margin-top: 5px; }
+
+        .sensor { background: white; padding: 20px; border-radius: 12px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .sensor h3 { margin-top: 0; color: #1f2937; }
+        .sensor .meta { color: #6b7280; margin-bottom: 15px; }
+        .sensor-stats { display: flex; flex-wrap: wrap; gap: 25px; margin-bottom: 15px; }
+        .sensor-stats div { color: #1f2937; }
+        .sensor-stats span { display: block; color: #6b7280; font-size: 13px; }
+        .sensor ul { margin: 0; padding-left: 20px; color: #374151; }
+
+        .btn { text-decoration: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; background: #2563eb; }
+        .status-active { color: green; font-weight: bold; }
+        .status-inactive { color: red; font-weight: bold; }
+        .bottom { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Моніторинг пристрою: {{ device.device_name }}</h1>
+
+    <div class="subtitle">
+        IP: {{ device.ip_address }} |
+        Локація: {{ device.location_name or "—" }} |
+        Власник: {{ device.owner }} |
+        Статус:
+        {% if device.status == "active" %}
+            <span class="status-active">{{ device.status }}</span>
+        {% else %}
+            <span class="status-inactive">{{ device.status }}</span>
+        {% endif %}
+    </div>
+
+    <div class="stats">
+        <div class="stat"><div class="num">{{ summary.sensors_count }}</div><div class="label">Датчиків</div></div>
+        <div class="stat"><div class="num">{{ summary.measurements_count }}</div><div class="label">Вимірювань</div></div>
+        <div class="stat"><div class="num">{{ summary.messages_count }}</div><div class="label">Повідомлень</div></div>
+    </div>
+
+    <h2>Датчики</h2>
+
+    {% for s in sensors_data %}
+    <div class="sensor">
+        <h3>{{ s.sensor_name }}</h3>
+        <div class="meta">Тип: {{ s.sensor_type }} | Статус: {{ s.status }}</div>
+
+        {% if s.count %}
+        <div class="sensor-stats">
+            <div><span>Останнє значення</span>{{ s.last.value }} {{ s.unit }}</div>
+            <div><span>Час</span>{{ s.last.time }}</div>
+            <div><span>Мінімум</span>{{ s.min }} {{ s.unit }}</div>
+            <div><span>Максимум</span>{{ s.max }} {{ s.unit }}</div>
+            <div><span>Середнє</span>{{ s.avg }} {{ s.unit }}</div>
+            <div><span>Всього вимірювань</span>{{ s.count }}</div>
+        </div>
+
+        <b>Останні вимірювання:</b>
+        <ul>
+            {% for m in s.recent %}
+                <li>{{ m.value }} {{ s.unit }} | {{ m.time }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+            <p>Вимірювань поки немає</p>
+        {% endif %}
+    </div>
+    {% else %}
+        <p>У пристрою поки немає датчиків.</p>
+    {% endfor %}
+
+    <h2>Останні повідомлення</h2>
+
+    <div class="sensor">
+        <ul>
+            {% for m in recent_messages %}
+                <li>{{ m.type }} (поріг: {{ m.threshold }}) | {{ m.time }}</li>
+            {% else %}
+                <li>Повідомлень поки немає</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="bottom">
+        <a href="/devices" class="btn">Devices</a>
+        <a href="/dashboard" class="btn">Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

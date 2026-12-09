@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Sensor</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:450px;
+            margin:60px auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#1f2937;
+            margin-bottom:25px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+            font-size:15px;
+            box-sizing:border-box;
+        }
+
+        select{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #d1d5db;
+            border-radius:8px;
+            font-size:15px;
+            box-sizing:border-box;
+            background:white;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2563eb;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .back{
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            text-decoration:none;
+            color:#6b7280;
+            font-weight:bold;
+        }
+
+        .back:hover{
+            color:#111827;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Add Sensor</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="sensor_name"
+               placeholder="Sensor Name">
+
+        <input type="text"
+               name="sensor_type"
+               placeholder="Sensor Type">
+
+        <input type="text"
+               name="unit"
+               placeholder="Measurement Unit">
+
+        <input type="text"
+               name="status"
+               placeholder="Status">
+
+        <input type="number"
+               step="any"
+               name="min_threshold"
+               placeholder="Min Threshold (optional)">
+
+        <input type="number"
+               step="any"
+               name="max_threshold"
+               placeholder="Max Threshold (optional)">
+
+        <select name="alert_strategy">
+            {% for key in strategies %}
+                <option value="{{ key }}">{{ key }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number"
+               name="device_id"
+               placeholder="Device ID">
+
+        <button type="submit">
+            Add Sensor
+        </button>
+
+    </form>
+
+    <a href="/sensors" class="back">
+        Back
+    </a>
+
+</div>
+
+</body>
+</html>

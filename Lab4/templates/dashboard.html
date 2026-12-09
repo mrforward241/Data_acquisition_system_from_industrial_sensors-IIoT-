@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; background: #f4f6f9; }
+        .container { width: 95%; margin: 40px auto; }
+        h1 { text-align: center; color: #1f2937; margin-bottom: 30px; }
+        h2 { color: #4b5563; }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat { background: white; padding: 20px; border-radius: 12px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); text-align: center; }
+        .stat .num { font-size: 32px; font-weight: bold; color: #2563eb; }
+        .stat .label { color: #6b7280; margin-top: 5px; }
+
+        .last-message { background: white; padding: 15px 20px; border-radius: 12px; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); margin-bottom: 30px; color: #1f2937; }
+
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+        th { background: #2563eb; color: white; padding: 15px; }
+        td { padding: 12px; text-align: center; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #f9fafb; }
+
+        .btn { text-decoration: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: bold; background: #6b7280; }
+        .action-btn { text-decoration: none; padding: 6px 12px; border-radius: 6px; color: white; font-size: 14px; background: #2563eb; }
+        .status-active { color: green; font-weight: bold; }
+        .status-inactive { color: red; font-weight: bold; }
+        .bottom { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <div class="stats">
+        <div class="stat"><div class="num">{{ summary.users }}</div><div class="label">Users</div></div>
+        <div class="stat"><div class="num">{{ summary.locations }}</div><div class="label">Locations</div></div>
+        <div class="stat"><div class="num">{{ summary.active_devices }} / {{ summary.devices }}</div><div class="label">Active devices</div></div>
+        <div class="stat"><div class="num">{{ summary.sensors }}</div><div class="label">Sensors</div></div>
+        <div class="stat"><div class="num">{{ summary.measurements }}</div><div class="label">Measurements</div></div>
+        <div class="stat"><div class="num">{{ summary.messages }}</div><div class="label">Messages</div></div>
+    </div>
+
+    <div class="last-message">
+        <b>Останнє повідомлення:</b>
+        {% if summary.last_message %}
+            {{ summary.last_message.type }}
+            (поріг: {{ summary.last_message.threshold }}),
+            {{ summary.last_message.time }}
+        {% else %}
+            повідомлень поки немає
+        {% endif %}
+    </div>
+
+    <h2>Пристрої</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Device</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Owner</th>
+            <th>Sensors</th>
+            <th>Measurements</th>
+            <th>Last measurement</th>
+            <th>Messages</th>
+            <th></th>
+        </tr>
+
+        {% for d in devices %}
+        <tr>
+            <td>{{ d.device_id }}</td>
+            <td>{{ d.device_name }}</td>
+            <td>
+                {% if d.status == "active" %}
+                    <span class="status-active">{{ d.status }}</span>
+                {% else %}
+                    <span class="status-inactive">{{ d.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ d.location_name or "—" }}</td>
+            <td>{{ d.owner }}</td>
+            <td>{{ d.sensors_count }}</td>
+            <td>{{ d.measurements_count }}</td>
+            <td>{{ d.last_measurement_time or "—" }}</td>
+            <td>{{ d.messages_count }}</td>
+            <td><a href="/device_monitoring/{{ d.device_id }}" class="action-btn">Monitoring</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10">Пристроїв поки немає</td></tr>
+        {% endfor %}
+    </table>
+
+    <div class="bottom">
+        <a href="/" class="btn">Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>

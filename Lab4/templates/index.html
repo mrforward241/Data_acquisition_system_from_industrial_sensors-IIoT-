@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIoT Monitoring System</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 80%;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #4b5563;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card a {
+            text-decoration: none;
+            color: #2563eb;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .card p {
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>IIoT Monitoring System</h1>
+
+    <h2>Database Tables</h2>
+
+    <p><a href="/dashboard" style="font-weight:bold;color:#2563eb;text-decoration:none;">Open Dashboard →</a></p>
+
+    <div class="cards">
+
+        <div class="card">
+            <a href="/users">Users</a>
+            <p>Manage system users</p>
+        </div>
+
+        <div class="card">
+            <a href="/locations">Locations</a>
+            <p>Manage device locations</p>
+        </div>
+
+        <div class="card">
+            <a href="/devices">Devices</a>
+            <p>Manage industrial devices</p>
+        </div>
+
+        <div class="card">
+            <a href="/sensors">Sensors</a>
+            <p>Manage sensors and types</p>
+        </div>
+
+        <div class="card">
+            <a href="/measurements">Measurements</a>
+            <p>View sensor measurements</p>
+        </div>
+
+        <div class="card">
+            <a href="/messages">Messages</a>
+            <p>System alerts and messages</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

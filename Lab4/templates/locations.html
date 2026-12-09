@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locations</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        .top-buttons {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background: #2563eb;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-btn {
+            background: #6b7280;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .update-btn {
+            background: #16a34a;
+        }
+
+        .update-btn:hover {
+            background: #15803d;
+        }
+
+        .bottom {
+            margin-top: 20px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Locations</h1>
+
+    <div class="top-buttons">
+        <a href="/add_location" class="btn add-btn">Add Location</a>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Location Name</th>
+            <th>Location Type</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for location in locations %}
+        <tr>
+
+            <td>{{ location.location_id }}</td>
+            <td>{{ location.location_name }}</td>
+            <td>{{ location.location_type }}</td>
+
+            <td>
+
+                <a href="/update_location/{{ location.location_id }}"
+                   class="action-btn update-btn">
+                   Update
+                </a>
+
+                <a href="/delete_location/{{ location.location_id }}"
+                   class="action-btn delete-btn">
+                   Delete
+                </a>
+
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="bottom">
+        <a href="/" class="btn back-btn">Home</a>
+    </div>
+
+</div>
+
+</body>
+</html>
